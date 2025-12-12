@@ -1,0 +1,48 @@
+import { ModelId, StackId } from "./lib/backendRegistry";
+
+export enum EditorTheme {
+  ESPRESSO = "espresso",
+  COBALT = "cobalt",
+}
+
+export interface Settings {
+  openAiApiKey: string | null;
+  openAiBaseURL: string | null;
+  screenshotOneApiKey: string | null;
+  isImageGenerationEnabled: boolean;
+  editorTheme: EditorTheme;
+  generatedCodeConfig: StackId;
+  codeGenerationModel: ModelId;
+  analysisModel: ModelId | null; // Model for analyzing image and extracting elements
+  // Only relevant for hosted version
+  isTermOfServiceAccepted: boolean;
+  anthropicApiKey: string | null;
+  geminiApiKey: string | null; // Gemini API key for element extraction and image generation
+}
+
+export enum AppState {
+  INITIAL = "INITIAL",
+  CODING = "CODING",
+  CODE_READY = "CODE_READY",
+}
+
+export enum ScreenRecorderState {
+  INITIAL = "initial",
+  RECORDING = "recording",
+  FINISHED = "finished",
+}
+
+export interface PromptContent {
+  text: string;
+  images: string[]; // Array of data URLs
+}
+
+export interface CodeGenerationParams {
+  generationType: "create" | "update";
+  inputMode: "image" | "video" | "text";
+  prompt: PromptContent;
+  history?: PromptContent[];
+  isImportedFromCode?: boolean;
+}
+
+export type FullGenerationSettings = CodeGenerationParams & Settings;
